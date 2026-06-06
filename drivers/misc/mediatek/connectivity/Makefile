@@ -48,6 +48,11 @@ ifeq ($(CONFIG_MTK_COMBO), y)
 endif
 
 ifeq ($(CONFIG_WLAN_DRV_BUILD_IN),y)
+# Do build-in for xxx.c checking
+subdir-ccflags-y += -D MTK_WCN_REMOVE_KERNEL_MODULE
+subdir-ccflags-y += -D MTK_WCN_BUILT_IN_DRIVER
+endif
+
 # for gen4m options
 export CONFIG_MTK_COMBO_WIFI_HIF=axi
 export MTK_COMBO_CHIP=CONNAC2X2_SOC3_0
@@ -59,11 +64,6 @@ export WIFI_IP_SET=1
 export MTK_WLAN_SERVICE=yes
 export CONNAC_VER=2_0
 export CFG_BUILD_CONNAC2=true
-
-# Do build-in for xxx.c checking
-subdir-ccflags-y += -D MTK_WCN_REMOVE_KERNEL_MODULE
-subdir-ccflags-y += -D MTK_WCN_BUILT_IN_DRIVER
-endif
 
 obj-$(CONFIG_MTK_COMBO) += conninfra/
 obj-$(CONFIG_MTK_COMBO_WIFI) += wlan/adaptor/
